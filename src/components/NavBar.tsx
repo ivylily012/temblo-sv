@@ -14,8 +14,14 @@ const ENLACES = [
 
 // Client Component: necesita usePathname (para marcar la página activa)
 // y useState (para abrir/cerrar el menú en el celular).
+// Con Cache Components, usePathname en una ruta dinámica (/sismos/[id]) solo
+// se conoce en la petición, así que el layout la envuelve en <Suspense> y
+// usa <NavBarContenido ruta="" /> como fallback prerenderizado.
 export default function NavBar() {
-  const ruta = usePathname();
+  return <NavBarContenido ruta={usePathname()} />;
+}
+
+export function NavBarContenido({ ruta }: { ruta: string }) {
   const [abierto, setAbierto] = useState(false);
 
   const activo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));

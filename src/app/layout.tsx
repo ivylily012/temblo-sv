@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import NavBar from "@/components/NavBar";
+import { Suspense } from "react";
+import NavBar, { NavBarContenido } from "@/components/NavBar";
 import "./globals.css";
 
 const NOMBRE = process.env.NEXT_PUBLIC_SITE_NAME ?? "¿Tembló? SV";
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-SV" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <NavBar />
+        <Suspense fallback={<NavBarContenido ruta="" />}>
+          <NavBar />
+        </Suspense>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-12">{children}</main>
         <footer className="border-t border-anil-100 bg-white/60">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-anil-700 sm:flex-row sm:items-center sm:justify-between">
