@@ -9,7 +9,11 @@ export default function ErrorGeneral({ error, retry }: { error: unknown; retry: 
     console.error(error);
   }, [error]);
 
-  const mensaje = error instanceof Error ? error.message : "Algo falló de forma inesperada.";
+  // En producción Next.js oculta el mensaje real de los errores del servidor
+  // (para no filtrar detalles internos) y solo envía un "digest".
+  // Por eso mostramos un texto amigable y el código para soporte.
+  const digest = typeof error === "object" && error !== null && "digest" in error ? String(error.digest) : null;
+  const mensaje = "No pudimos obtener los datos sísmicos en este momento. Puede ser algo temporal de USGS o de tu conexión.";
 
   return (
     <div className="mx-auto max-w-xl rounded-3xl border border-lava-300 bg-white p-8 text-center" role="alert">
@@ -18,6 +22,7 @@ export default function ErrorGeneral({ error, retry }: { error: unknown; retry: 
       </p>
       <h1 className="mt-4 text-2xl font-bold">Se nos movió el piso…</h1>
       <p className="mt-2 text-anil-700">{mensaje}</p>
+      {digest && <p className="mt-2 font-mono text-xs text-anil-500">Código: {digest}</p>}
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <button
           type="button"

@@ -79,7 +79,7 @@ async function ActividadCercana() {
     <ul className="mt-4 space-y-2">
       {conteos.map(({ v, total }) => (
         <li key={v.slug} className="grid grid-cols-[minmax(0,9rem)_1fr_2.5rem] items-center gap-3 text-sm sm:grid-cols-[12rem_1fr_3rem]">
-          <span className="truncate">{v.alias.split(" / ")[0]}</span>
+          <span className="truncate">{v.nombre.replace(/^Volcán de /, "")}</span>
           <span className="h-3 overflow-hidden rounded-full bg-anil-800" aria-hidden>
             <span className="block h-full rounded-full bg-lava-500" style={{ width: `${(total / maximo) * 100}%` }} />
           </span>
