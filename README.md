@@ -3,7 +3,7 @@
 **¿Sentiste que se movió el piso? Aquí lo confirmás.**
 Monitor sísmico ciudadano para El Salvador hecho con **Next.js 16**, **TypeScript** y **Tailwind CSS**, construido con la metodología de **Vibe Coding** (IA como copiloto).
 
-🔗 **Demo en producción:** https://temblo-sv.vercel.app  <!-- reemplazar por la URL real que entrega Vercel -->
+🔗 **Demo en producción:** https://temblo-sv.vercel.app  
 📓 **Bitácora de Vibe Coding:** [VIBE_CODING.md](./VIBE_CODING.md)
 
 ---
